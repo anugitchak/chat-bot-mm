@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sign Up | Mind and Matter</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border-radius: 0.75rem;
+            background-color: #f9fafb;
+            border: 1px solid #d1d5db;
+            transition: all 0.2s;
+        }
+        input:focus {
+            outline: none;
+            border-color: #4f46e5;
+            background-color: white;
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen flex flex-col">
+
+    <div class="p-8">
+        <img src="https://www.mindandmatter.in/images/logo-m-new2025.png" alt="Mind & Matter Logo" class="h-12 w-auto">
+    </div>
+
+    <div class="flex-grow flex items-center justify-center pb-20">
+        <div class="bg-white p-10 rounded-2xl shadow-xl w-full max-w-md border border-gray-100">
+            <h2 class="text-3xl font-bold text-center text-gray-800 mb-8">Create Account</h2>
+            
+            <form method="post" novalidate>
+                {% csrf_token %}
+                <div class="space-y-4">
+                    {% for field in form %}
+                        <div class="flex flex-col">
+                            <label class="text-sm font-semibold text-gray-600 mb-1">{{ field.label }}</label>
+                            {{ field }}
+                            {% for error in field.errors %}
+                                <p class="text-red-500 text-xs mt-1">{{ error }}</p>
+                            {% endfor %}
+                        </div>
+                    {% endfor %}
+                </div>
+                
+                <button type="submit" class="w-full bg-indigo-600 text-white py-3 rounded-xl font-bold mt-8 hover:bg-indigo-700 transition shadow-lg">
+                    Sign Up
+                </button>
+            </form>
+
+            <div class="mt-6 text-center text-sm text-gray-500">
+                Already have an account? 
+                <a href="{% url 'account:login' %}" class="text-indigo-600 font-bold hover:underline">Log In</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
